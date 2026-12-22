@@ -23,6 +23,7 @@ pub enum Icon {
     History,
     ArrowUp,
     ArrowDown,
+    ArrowRight,
     Sparkle,
     Trash,
     Terminal,
@@ -256,6 +257,13 @@ pub fn paint_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color3
             painter.line_segment([pt(0.0, -0.68), pt(0.0, 0.62)], stroke);
             painter.add(Shape::line(
                 vec![pt(-0.44, 0.18), pt(0.0, 0.64), pt(0.44, 0.18)],
+                stroke,
+            ));
+        }
+        Icon::ArrowRight => {
+            painter.line_segment([pt(-0.68, 0.0), pt(0.62, 0.0)], stroke);
+            painter.add(Shape::line(
+                vec![pt(0.18, -0.44), pt(0.64, 0.0), pt(0.18, 0.44)],
                 stroke,
             ));
         }

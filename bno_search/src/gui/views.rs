@@ -735,31 +735,47 @@ pub fn render_search_bar(
         });
     }
 
-    // Automatikus elírásjavítás jelzés
+    // Automatikus elírásjavítás jelzés (vektoros ArrowRight ikonnal, nincs több □ doboz)
     if let Some(resp) = last_response {
         if !resp.corrections.is_empty() {
-            let corr_str: Vec<String> = resp
-                .corrections
-                .iter()
-                .map(|(a, b)| format!("{} → {}", a, b))
-                .collect();
             ui.add_space(5.0);
             egui::Frame::none()
                 .fill(pal.warn_bg)
                 .rounding(Rounding::same(6.0))
                 .inner_margin(Margin::symmetric(10.0, 4.0))
                 .show(ui, |ui| {
-                    ui.horizontal(|ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.spacing_mut().item_spacing.x = 4.0;
                         draw_icon(ui, Icon::Sparkle, 13.0, pal.warn_text);
                         ui.label(
-                            RichText::new(format!(
-                                "Automatikus elírásjavítás: {}",
-                                corr_str.join(", ")
-                            ))
-                            .small()
-                            .strong()
-                            .color(pal.warn_text),
+                            RichText::new("Automatikus elírásjavítás:")
+                                .small()
+                                .strong()
+                                .color(pal.warn_text),
                         );
+                        for (idx, (from, to)) in resp.corrections.iter().enumerate() {
+                            if idx > 0 {
+                                ui.label(
+                                    RichText::new(",")
+                                        .small()
+                                        .strong()
+                                        .color(pal.warn_text),
+                                );
+                            }
+                            ui.label(
+                                RichText::new(from)
+                                    .small()
+                                    .strong()
+                                    .color(pal.warn_text),
+                            );
+                            draw_icon(ui, Icon::ArrowRight, 11.5, pal.warn_text);
+                            ui.label(
+                                RichText::new(to)
+                                    .small()
+                                    .strong()
+                                    .color(pal.warn_text),
+                            );
+                        }
                     });
                 });
         }
