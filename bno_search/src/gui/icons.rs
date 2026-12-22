@@ -121,18 +121,20 @@ pub fn paint_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color3
             painter.line_segment([pt(0.14, -0.22), pt(0.14, 0.58)], stroke);
         }
         Icon::Sun => {
-            painter.circle_stroke(c, s * 0.22, stroke);
+            // Teli kis napkorong + jól elváló vékony sugarak (nem fogaskerék-hatású)
+            painter.circle_filled(c, s * 0.19, color);
+            let ray_stroke = Stroke::new((sw * 0.82).clamp(1.0, 1.5), color);
             for i in 0..8 {
                 let a = (i as f32) * (TAU / 8.0);
                 let (sin, cos) = a.sin_cos();
-                let r1 = s * 0.34;
-                let r2 = s * 0.44;
+                let r1 = s * 0.33;
+                let r2 = s * 0.49;
                 painter.line_segment(
                     [
                         Pos2::new(c.x + cos * r1, c.y + sin * r1),
                         Pos2::new(c.x + cos * r2, c.y + sin * r2),
                     ],
-                    stroke,
+                    ray_stroke,
                 );
             }
         }

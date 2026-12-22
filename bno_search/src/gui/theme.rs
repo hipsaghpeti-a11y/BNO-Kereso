@@ -31,9 +31,9 @@ impl ThemePreset {
     pub fn description(self) -> &'static str {
         match self {
             Self::Med => "Orvosi kék (klasszikus)",
-            Self::Lotus => "Lotus Therme (magenta & olíva)",
+            Self::Lotus => "Magenta & olíva",
             Self::EyeCare => "Szépia / szemkímélő pergamen",
-            Self::Rubin => "Domináns rubinvörös",
+            Self::Rubin => "Rubinvörös & arany",
         }
     }
 
@@ -273,11 +273,11 @@ impl ThemePalette {
             pill_bg: Color32::from_rgb(0xEC, 0xE1, 0xC8),
             pill_border: Color32::from_rgb(0xD8, 0xC7, 0xA4),
             pill_text: Color32::from_rgb(0x5C, 0x4B, 0x32),
-            syn_bg: Color32::from_rgb(0xE3, 0xEB, 0xD0),
-            syn_border: Color32::from_rgb(0xA9, 0xBF, 0x78),
-            syn_text: Color32::from_rgb(0x33, 0x4B, 0x14),         // #334B14 (7.91:1 AAA)
-            success: Color32::from_rgb(0x3F, 0x62, 0x12),          // #3F6212 (6.51:1 AA)
-            success_hover: Color32::from_rgb(0x33, 0x4B, 0x14),
+            syn_bg: Color32::from_rgb(0xF5, 0xDD, 0xD0),           // #F5DDD0 meleg terrakotta
+            syn_border: Color32::from_rgb(0xD4, 0x95, 0x7A),       // #D4957A
+            syn_text: Color32::from_rgb(0x7C, 0x2D, 0x12),         // #7C2D12 (7.20:1 AAA)
+            success: Color32::from_rgb(0x9A, 0x34, 0x12),          // #9A3412 (6.72:1 AA)
+            success_hover: Color32::from_rgb(0x7C, 0x2D, 0x12),
             warn_bg: Color32::from_rgb(0xF8, 0xE3, 0xB4),
             warn_text: Color32::from_rgb(0x6B, 0x34, 0x08),
             star_active: Color32::from_rgb(0xB4, 0x69, 0x0E),
@@ -314,11 +314,11 @@ impl ThemePalette {
             pill_bg: Color32::from_rgb(0x31, 0x28, 0x1D),
             pill_border: Color32::from_rgb(0x4A, 0x3D, 0x2C),
             pill_text: Color32::from_rgb(0xBB, 0xA8, 0x8A),
-            syn_bg: Color32::from_rgb(0x2B, 0x33, 0x18),
-            syn_border: Color32::from_rgb(0x7A, 0x96, 0x3A),
-            syn_text: Color32::from_rgb(0xCF, 0xE0, 0x9B),         // #CFE09B (9.30:1 AAA)
-            success: Color32::from_rgb(0xA3, 0xC4, 0x54),          // #A3C454 (8.20:1 AAA)
-            success_hover: Color32::from_rgb(0x8C, 0xAC, 0x40),
+            syn_bg: Color32::from_rgb(0x3E, 0x22, 0x1A),           // #3E221A mély terrakotta
+            syn_border: Color32::from_rgb(0xB8, 0x5D, 0x43),       // #B85D43
+            syn_text: Color32::from_rgb(0xF5, 0xC2, 0xB3),         // #F5C2B3 (9.15:1 AAA)
+            success: Color32::from_rgb(0xE0, 0x7A, 0x5F),          // #E07A5F (5.52:1 AA)
+            success_hover: Color32::from_rgb(0xC8, 0x61, 0x46),
             warn_bg: Color32::from_rgb(0x43, 0x2D, 0x10),
             warn_text: Color32::from_rgb(0xF7, 0xD0, 0x80),
             star_active: Color32::from_rgb(0xE5, 0xA9, 0x3B),
@@ -355,11 +355,11 @@ impl ThemePalette {
             pill_bg: Color32::from_rgb(0xF4, 0xEC, 0xEC),
             pill_border: Color32::from_rgb(0xE6, 0xD2, 0xD4),
             pill_text: Color32::from_rgb(0x59, 0x3C, 0x40),
-            syn_bg: Color32::from_rgb(0xDC, 0xFC, 0xE7),
-            syn_border: Color32::from_rgb(0x86, 0xEF, 0xAC),
-            syn_text: Color32::from_rgb(0x14, 0x53, 0x2D),         // #14532D (8.30:1 AAA)
-            success: Color32::from_rgb(0x15, 0x80, 0x3D),          // #15803D (5.02:1 AA)
-            success_hover: Color32::from_rgb(0x14, 0x53, 0x2D),
+            syn_bg: Color32::from_rgb(0xFE, 0xF9, 0xC3),           // #FEF9C3 meleg sárga kiemelés
+            syn_border: Color32::from_rgb(0xFA, 0xCC, 0x15),       // #FACC15
+            syn_text: Color32::from_rgb(0x71, 0x3F, 0x12),         // #713F12 (8.07:1 AAA)
+            success: Color32::from_rgb(0xA1, 0x62, 0x07),          // #A16207 (4.92:1 AA)
+            success_hover: Color32::from_rgb(0x85, 0x4D, 0x0E),
             warn_bg: Color32::from_rgb(0xFE, 0xF3, 0xC7),
             warn_text: Color32::from_rgb(0x78, 0x35, 0x0F),
             star_active: Color32::from_rgb(0xC2, 0x78, 0x03),
@@ -396,11 +396,11 @@ impl ThemePalette {
             pill_bg: Color32::from_rgb(0x2D, 0x1D, 0x20),
             pill_border: Color32::from_rgb(0x4A, 0x2F, 0x34),
             pill_text: Color32::from_rgb(0xBF, 0xA3, 0xA7),
-            syn_bg: Color32::from_rgb(0x14, 0x3A, 0x28),
-            syn_border: Color32::from_rgb(0x34, 0xD3, 0x99),
-            syn_text: Color32::from_rgb(0x86, 0xEF, 0xAC),         // #86EFAC (8.98:1 AAA)
-            success: Color32::from_rgb(0x4A, 0xDE, 0x80),          // #4ADE80 (10.08:1 AAA)
-            success_hover: Color32::from_rgb(0x22, 0xC5, 0x5E),
+            syn_bg: Color32::from_rgb(0x3B, 0x2F, 0x10),           // #3B2F10 sötét arany-borostyán
+            syn_border: Color32::from_rgb(0xCA, 0x8A, 0x04),       // #CA8A04
+            syn_text: Color32::from_rgb(0xFD, 0xE0, 0x47),         // #FDE047 (9.96:1 AAA)
+            success: Color32::from_rgb(0xFA, 0xCC, 0x15),          // #FACC15 (11.47:1 AAA)
+            success_hover: Color32::from_rgb(0xEA, 0xB3, 0x08),
             warn_bg: Color32::from_rgb(0x45, 0x25, 0x12),
             warn_text: Color32::from_rgb(0xFD, 0xE6, 0x8A),
             star_active: Color32::from_rgb(0xFB, 0xBF, 0x24),
