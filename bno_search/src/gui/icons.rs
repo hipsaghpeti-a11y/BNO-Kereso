@@ -137,30 +137,36 @@ pub fn paint_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color3
             }
         }
         Icon::Moon => {
-            // Félhold poligon ív (tiszta körívből rajzolva)
-            let steps = 16;
-            let r_outer = s * 0.40;
-            let mut pts = Vec::with_capacity(steps + 1);
-            // Külső ív: ~55°-tól ~305°-ig (jobb oldalra nyitott félhold)
-            let start = -0.35 * PI;
-            let end = 1.05 * PI;
-            for i in 0..=steps {
-                let t = i as f32 / steps as f32;
-                let a = start + (end - start) * t;
-                pts.push(Pos2::new(c.x + a.cos() * r_outer, c.y + a.sin() * r_outer));
+            // Matematikailag pontos félhold két kör metszéspontjaiból
+            let r1 = s * 0.42;
+            let r2 = s * 0.35;
+            let d = s * 0.25;
+            let theta = -0.22 * PI; // jobb-felső bemetszés iránya
+            let c2 = Pos2::new(c.x + theta.cos() * d, c.y + theta.sin() * d);
+
+            let cos_phi1 = ((r1 * r1 + d * d - r2 * r2) / (2.0 * r1 * d)).clamp(-1.0, 1.0);
+            let cos_phi2 = ((r2 * r2 + d * d - r1 * r1) / (2.0 * r2 * d)).clamp(-1.0, 1.0);
+            let phi1 = cos_phi1.acos();
+            let phi2 = cos_phi2.acos();
+
+            let mut pts = Vec::with_capacity(30);
+            // Külső körív: (theta + phi1) -> (theta + TAU - phi1)
+            let outer_start = theta + phi1;
+            let outer_end = theta + TAU - phi1;
+            let outer_steps = 18;
+            for i in 0..=outer_steps {
+                let t = i as f32 / outer_steps as f32;
+                let a = outer_start + (outer_end - outer_start) * t;
+                pts.push(Pos2::new(c.x + a.cos() * r1, c.y + a.sin() * r1));
             }
-            // Belső bemélyedő ív visszafelé
-            let inner_c = Pos2::new(c.x + s * 0.16, c.y - s * 0.12);
-            let r_inner = s * 0.30;
-            let i_start = 0.85 * PI;
-            let i_end = -0.15 * PI;
-            for i in 0..=8 {
-                let t = i as f32 / 8.0;
-                let a = i_start + (i_end - i_start) * t;
-                pts.push(Pos2::new(
-                    inner_c.x + a.cos() * r_inner,
-                    inner_c.y + a.sin() * r_inner,
-                ));
+            // Belső bemetsző ív vissza az első metszéspontig: (theta + PI + phi2) -> (theta + PI - phi2)
+            let inner_start = theta + PI + phi2;
+            let inner_end = theta + PI - phi2;
+            let inner_steps = 12;
+            for i in 1..inner_steps {
+                let t = i as f32 / inner_steps as f32;
+                let a = inner_start + (inner_end - inner_start) * t;
+                pts.push(Pos2::new(c2.x + a.cos() * r2, c2.y + a.sin() * r2));
             }
             painter.add(Shape::closed_line(pts, stroke));
         }
@@ -400,7 +406,7 @@ pub fn pill_button(
         }
         if let Some(g) = galley {
             let text_pos = Pos2::new(x, rect.center().y - g.size().y * 0.5);
-            ui.painter().galley(text_pos, g, fg);
+            ui.painter().galley_with_override_text_color(text_pos, g, fg);
         }
     }
 
