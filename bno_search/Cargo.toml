@@ -1,0 +1,42 @@
+[package]
+name = "bno_search"
+version = "1.0.0"
+edition = "2021"
+description = "Nagy sebességű, maximálisan hibatűrő magyar BNO-10 keresőmotor (Windows 10/11)"
+
+[lib]
+name = "bno_search"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bno_search"
+path = "src/bin/bno_search.rs"
+
+[[bin]]
+name = "bno_search_gui"
+path = "src/bin/bno_search_gui.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+rayon = "1"
+unicode-normalization = "0.1"
+rustc-hash = "2"
+clap = { version = "4", features = ["derive"] }
+axum = "0.7"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+eframe = { version = "0.29", default-features = false, features = ["wgpu", "default_fonts"] }
+arboard = "3"
+
+[build-dependencies]
+flate2 = "1"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

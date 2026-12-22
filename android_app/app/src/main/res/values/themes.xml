@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.BnoSearch" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#0284C7</item>
+        <item name="android:navigationBarColor">#F8FAFC</item>
+    </style>
+</resources>

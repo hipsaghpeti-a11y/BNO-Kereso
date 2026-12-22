@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">BNO Kereső</string>
+    <string name="search_hint">Keress betegségre, kódra, tünetre vagy latinul…</string>
+    <string name="copied_to_clipboard">Kód a vágólapra másolva: %1$s</string>
+    <string name="favorites_title">Kedvencek</string>
+    <string name="chapters_title">Főcsoportok</string>
+    <string name="search_title">Keresés</string>
+    <string name="no_results">Nincs találat a keresésre.</string>
+    <string name="no_favorites">Még nincsenek elmentett kedvenc BNO kódjaid.</string>
+    <string name="recent_searches">Legutóbbi keresések</string>
+    <string name="clear_history">Előzmények törlése</string>
+</resources>
