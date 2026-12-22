@@ -1,0 +1,191 @@
+﻿============================================================
+   BNO-10 KERESŐ  —  Program Data: adattárolás és bemenetek
+============================================================
+
+Ez a dokumentum röviden és pontosan összefoglalja, hol tárolja
+a program az adatait, mit ment el a felhasználóról, és milyen
+adatbemeneteket (inputokat) tud fogadni.
+
+------------------------------------------------------------
+1. HOL TÁROLJA A PROGRAM AZ ADATAIT?
+------------------------------------------------------------
+
+A) A BNO-10 hivatalos adatbázis (beépítve)
+   A teljes 11 680 rekordos magyar BNO-10 adatállomány
+   tömörítve bele van építve magába a "BNO-10_Kereso.exe"
+   fájlba. Ezért nincs szükség külön adatfájlra, telepítésre
+   vagy internetkapcsolatra.
+
+   Adatállomány tartalma (beépített verzió):
+   - 11 680 hivatalos magyar NEAK BNO-10 diagnózisrekord
+   - 23 BNO főcsoport (I–XXII. fejezet + "Egyéb")
+   - 896 rekordhoz kapcsolódó latin megnevezés
+   - 896 rekordhoz összesen 3 831 szinonima / köznyelvi kifejezés
+
+B) Személyes beállítások és előzmények (helyi konfigurációs fájl)
+   A program egyetlen apró JSON fájlt hoz létre és frissít a
+   felhasználó saját mappájában:
+
+   Windows elérési út:
+     %APPDATA%\bno_search\ui_state.json
+     (teljes alakban jellemzően:
+      C:\Users\<Felhasználónév>\AppData\Roaming\bno_search\ui_state.json)
+
+   Linux / macOS elérési út (ha azon futtatják):
+     $XDG_CONFIG_HOME/bno_search/ui_state.json
+     vagy ~/.config/bno_search/ui_state.json
+
+   Ebben a fájlban KIZÁRÓLAG ezek a mezők tárolódnak:
+   - favorites        : kitűzött kedvenc BNO kódok listája
+                        (alapértelmezett: I10H0, J06.90,
+                         E11.90, K35.90)
+   - recent_copied    : a legutóbbi legfeljebb 15 másolt kód és
+                        neve
+   - recent_searches  : a legutóbbi legfeljebb 15 keresőkifejezés
+                        (csak legalább 2 karakteres kifejezések)
+   - theme_preset     : választott színtéma
+                        (Med / Lotus / EyeCare / Rubin)
+   - dark_mode        : világos (false) vagy sötét (true) mód
+   - window_mode      : Normal vagy MiniPortrait ablakméret
+   - always_on_top    : felülre rögzítés állapota (true / false)
+   - dev_mode         : fejlesztői mód állapota (true / false)
+
+   Tipp — alaphelyzetbe állítás:
+   Ha valaha tiszta lappal szeretnéd újraindítani a beállításokat,
+   egyszerűen töröld a fenti ui_state.json fájlt. A következő
+   indításkor a program automatikusan visszaáll alapértelmezettre.
+
+C) Vágólap (Clipboard)
+   A másolás gombok a rendszer közös vágólapjára helyezik a
+   kiválasztott szöveget (pl. "I10H0" vagy "I10H0 -
+   Magasvérnyomás-betegség (elsődleges)").
+
+D) Mit NEM tárol és hová NEM ír a program?
+   - Nem készít adatbázist betegadatokról vagy páciensekről.
+   - Nem ír a program mappájába és nem módosítja a saját .exe
+     fájlját.
+   - Nem használ internetet, felhőt, AI API-t vagy telemetriát.
+   - A régi, pont nélküli/rövidített mentett kedvenc kódokat
+     indításkor automatikusan átírja a hivatalos NEAK
+     megjelenítési kódformátumra (display_code).
+
+E) Adatbázis betöltési sorrend (ha frissíteni szeretnéd a törzset)
+   A program induláskor ebben a sorrendben keresi a BNO törzset:
+   1. Explicit megadott fájlútvonal (ha parancssori első
+      argumentumként átadsz egy .json fájlt, vagy rádobod az
+      .exe ikonra).
+   2. Külső "bno_dataset.json" fájl az aktuális munkakönyvtárban
+      vagy közvetlenül a "BNO-10_Kereso.exe" mellett.
+   3. A programba tömörítve beágyazott hivatalos BNO-10 törzs
+      (alapértelmezett, 100% önálló működés).
+
+   Megjegyzés a fejlesztői projekt forrásadatairól (az ajándékos
+   dobozban nincs rájuk szükség, csak tájékoztatásul):
+   - bno_dataset.json          : a beépített JSON törzs forrása
+   - BNO2022.ZIP / DBF fájlok  : hivatalos NEAK BNOTORZS2022 adat
+   - bnox2021_struktura.xlsx   : főcsoport/blokk struktúrafájl
+   - bno.db                    : SQLite/FTS5 adatbázis (Android /
+                                 előnézeti verzióhoz)
+
+------------------------------------------------------------
+2. MILYEN ADATBEMENETEKET (INPUTOKAT) KAPHAT A PROGRAM?
+------------------------------------------------------------
+
+A) Felhasználói keresési szöveg (a keresőmezőbe beírt input)
+   A keresőmező bármilyen szöveges kifejezést elfogad és
+   automatikusan előfeldolgoz (ékezetmentesítés, kisbetűsítés,
+   rövidítés-feloldás, raglevágás, fonetikai és elírásjavító
+   elemzés). Példák támogatott bemenetekre:
+
+   1. BNO-10 / NEAK kódok (ponttal, pont nélkül, szóközökkel,
+      kis-/nagybetűvel vagy + jellel):
+        I10      I10H0      J06.9      j0690      K35.90+
+
+   2. Hivatalos magyar diagnózisnevek (teljes vagy részleges):
+        magasvérnyomás
+        felső légúti fertőzés
+        cukorbetegség
+
+   3. Hétköznapi / köznyelvi kifejezések és szinonimák:
+        ajakherpesz
+        nemi herpesz
+        hólyagos ajak
+
+   4. Ragozott, toldalékolt magyar szavak:
+        vesegörccsel
+        vakbélgyulladásban
+        cukorbetegségre
+
+   5. Elgépelt vagy ékezet nélküli szöveg:
+        cukorbetegseg
+        szomszédos billentyűs elütések, betűcserék, hiányzó
+        vagy dupla betűk (automatikus javítási jelzéssel)
+
+   6. Latin és magyarosított orvosi nevek:
+        appendicitis  /  apendicitisz
+        pharyngitis   /  faringitisz
+        colitis       /  kolitisz
+        herpes simplex
+
+   7. Gyakori hivatalos BNO rövidítések:
+        k.m.n.   m.n.o.   kozl.bal.   fert.   bakt.   dag.
+        vizsg.   rendell. ser.        szov.   szovett.
+
+B) Felhasználói felületi és szűrő inputok
+   - BNO főcsoport szűrő kiválasztása (23 főcsoport vagy Összes)
+   - Keresési algoritmus választása (12 beépített mód;
+     alapértelmezett: Hybrid Ensemble)
+   - Fejlesztői mód kapcsoló (relevancia pontszám + futásidő)
+   - Kedvencek hozzáadása / eltávolítása
+   - Előzmények egyenkénti vagy teljes törlése
+   - Színtéma (Med / Lotus / EyeCare / Rubin) és világos/sötét mód
+   - Ablakmód (Normal / Mini) és felülre rögzítés (Always on Top)
+   - Billentyűparancsok: Ctrl+F, Ctrl+T, Ctrl+M, Esc, Fel/Le, Enter
+
+C) Külső fájl bemenet (opcionális adatbázis-csere / frissítés)
+   Ha a jövőben újabb BNO-10 kiadásra szeretnék frissíteni a
+   programot, egy UTF-8 kódolású JSON fájlt ("bno_dataset.json")
+   adhatnak át neki az exe mellé másolva vagy első parancssori
+   argumentumként:
+     BNO-10_Kereso.exe "C:\utvonal\sajat_bno_dataset.json"
+
+   Elvárt szerkezet: JSON tömb ([ ... ]), ahol minden elem egy
+   rekord az alábbi mezőkkel:
+   - code          (kötelező, szöveg)  — NEAK kód pont nélkül
+   - display_code  (kötelező, szöveg)  — megjelenített BNO kód
+   - code3         (kötelező, szöveg)  — 3-jegyű csoportkód
+   - official_name (kötelező, szöveg)  — hivatalos magyar név
+   - chapter       (opcionális, szöveg) — főcsoport neve
+   - block         (opcionális, szöveg) — blokk megnevezése
+   - desc3         (opcionális, szöveg) — 3-jegyű csoport neve
+   - latin_name    (opcionális, szöveg) — latin elnevezés
+   - synonyms      (opcionális, lista)  — szinonimák / kulcsszavak
+   - search_text   (opcionális, szöveg) — kiegészítő keresőszöveg
+
+   Példa egy rekordra:
+   {
+     "code": "B0000",
+     "display_code": "B00.00",
+     "code3": "B00",
+     "official_name": "Ekzema herpeticum",
+     "chapter": "I. Fertőző és élősdiek okozta betegségek",
+     "block": "A bőr és nyálkahártya elváltozásával járó vírusfertőzések",
+     "desc3": "Herpeszvírus (herpes simplex) okozta fertőzések",
+     "latin_name": "Herpes simplex infectiones",
+     "synonyms": ["herpesz", "ajakherpesz", "nemi herpesz", "hólyagos ajak"],
+     "search_text": "..."
+   }
+
+   Fontos: ha egy külső "bno_dataset.json" hibás formátumú vagy
+   olvashatatlan, a program automatikus keresésnél biztonságosan
+   visszaáll a beépített hivatalos adatbázisra. Ha viszont
+   kifejezetten (argumentumként) adtak meg egy hibás fájlt,
+   hibaüzenettel jelzi a problémát.
+
+------------------------------------------------------------
+3. FONTOS MEGJEGYZÉS
+------------------------------------------------------------
+A BNO-10 Kereső gyors adminisztrációs és kódkeresési
+segédeszköz. A diagnózis felállítása és a hivatalosan
+alkalmazandó BNO kód végleges megválasztása mindig a kezelőorvos
+és az egészségügyi szakember felelőssége.

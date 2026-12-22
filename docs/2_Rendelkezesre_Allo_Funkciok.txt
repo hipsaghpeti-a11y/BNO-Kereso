@@ -1,0 +1,125 @@
+﻿============================================================
+   BNO-10 KERESŐ  —  Rendelkezésre álló funkciók
+============================================================
+
+Ez az összefoglaló közérthetően mutatja be, mi mindent tud a
+program a mindennapi munkád megkönnyítésére.
+
+------------------------------------------------------------
+1. VILLÁMGYORS, INTERNET NÉLKÜLI KERESÉS
+------------------------------------------------------------
+- A program mind a 11 680 hivatalos magyar (NEAK) BNO-10
+  diagnózist tartalmazza, 23 főcsoportba rendezve.
+- 896 tételnél latin név és összesen 3 831 hétköznapi /
+  szinonima kifejezés is segíti a keresést.
+- Nincs várakozás, nincs internetkapcsolat-igény, nincs AI
+  token- vagy energiafogyasztás.
+
+------------------------------------------------------------
+2. ELÍRÁS- ÉS HIBATŰRŐ KERESÉS
+------------------------------------------------------------
+Nem baj, ha sietségben félregépelsz valamit vagy nincs meg a
+pontos hivatalos megnevezés:
+- Ékezetek nélkül is tökéletesen működik (pl. "cukorbetegseg"
+  vagy "tudogyulladas" ugyanúgy megtalálja a pontos találatot).
+- Felismeri a szomszédos billentyűs elütéseket és a felcserélt
+  betűket, majd sárga sávban megmutatja a javítást.
+- Érti a magyar ragozott szavakat (pl. "vesegörccsel",
+  "vakbélgyulladásban").
+- Kezeli a latin és a magyarosított kiejtést is
+  (pl. "appendicitis" = "apendicitisz", "pharyngitis" =
+  "faringitisz", "colitis" = "kolitisz").
+- Feloldja a leggyakoribb hivatalos BNO rövidítéseket
+  (pl. k.m.n., m.n.o., fert., bakt., dag., kozl.bal.).
+- BNO kód töredékekre is keres, ponttal vagy pont nélkül
+  (pl. "I10", "j069", "K35.90+").
+
+------------------------------------------------------------
+3. EGYKATTINTÁSOS VÁGÓLAPRA MÁSOLÁS
+------------------------------------------------------------
+- Találati listában: a "Másolás" gombra kattintva máris a
+  vágólapon van a hivatalos megjelenítési BNO kód.
+- Részletező panelben (széles ablaknál jobbra):
+  * "Kód másolása" — csak a kód (pl. I10H0).
+  * "Kód + Név" — kód és hivatalos név együtt
+    (pl. I10H0 - Magasvérnyomás-betegség (elsődleges)).
+- Mini módban: elég rákattintani magára a találati kártyára,
+  és azonnal másol.
+- Minden másolásnál zöld pipa és "Másolva" felirat nyugtázza,
+  hogy sikerült.
+
+------------------------------------------------------------
+4. KEZDŐLAP HÁROM HASZNOS FÜLLEL
+------------------------------------------------------------
+Amikor üres a keresőmező, három könnyen áttekinthető fül vár:
+
+- Gyorselérés (csillaggal kitűzött kedvencek):
+  A leggyakoribb diagnózisok egy kattintásra. Alapból négy
+  gyakori példa szerepel benne (I10H0, J06.90, E11.90, K35.90),
+  de bármelyik levehető vagy újjal bővíthető a csillag ikonnal.
+
+- BNO Főcsoportok:
+  Mind a 23 hivatalos főcsoport külön kártyán jelenik meg.
+  Ha rákattintasz egyre, azonnal abban a csoportban böngészhetsz.
+
+- Előzmények:
+  Automatikusan megjegyzi a legutóbbi 15 másolt kódot és a
+  legutóbbi 15 keresést. Egy korábbi keresést egy kattintással
+  újrafuttathatsz, a másolt kódokat újra kimásolhatod, és
+  bármikor törölhetsz egy-egy tételt vagy az egész listát.
+
+------------------------------------------------------------
+5. RÉSZLETEZŐ OLDALSÁV ÉS KAPCSOLÓDÓ KÓDOK
+------------------------------------------------------------
+Szélesebb ablakméretben a kijelölt diagnózisról jobb oldalon
+minden fontos információ látszik egy helyen:
+- Megjelenítési kód és pont nélküli NEAK kód,
+- Hivatalos magyar név és latin név (ha van),
+- A 3-jegyű csoport, BNO blokk és főcsoport megnevezése,
+- Kapcsolódó kódok ugyanabból a 3-jegyű csoportból: akár
+  közvetlenül kimásolhatod őket, vagy rájuk kattintva
+  rákereshetsz a pontos al-kódra.
+- A találati kártyákon a keresésedre illeszkedő szinonimák
+  zöld kiemeléssel látszanak.
+
+------------------------------------------------------------
+6. KÉNYELMI ÉS ABLAKBEÁLLÍTÁSOK
+------------------------------------------------------------
+- Rögzítés felülre (Always on Top — Ctrl+T):
+  A program mindig szem előtt marad a rendelői szoftver fölött.
+
+- Mini mód / Normál mód (Ctrl+M):
+  Keskeny, álló oldalsáv (360×560) vagy kényelmes nagy ablak
+  (1040×680). A program ügyel arra, hogy az ablak ne csússzon
+  le a monitor széléről.
+
+- 4 választható színtéma (mindegyik világos és sötét módban!):
+  * Med      — klasszikus orvosi kék
+  * Lotus    — magenta és olíva
+  * EyeCare  — szemkímélő szépia / pergamen
+  * Rubin    — rubinvörös és arany
+  A jobb felső sarokban lévő hold/nap gombbal egy kattintással
+  válthatsz világos és sötét nézet között.
+
+------------------------------------------------------------
+7. SZŰRŐK ÉS HALADÓ BEÁLLÍTÁSOK (OPCIONÁLIS)
+------------------------------------------------------------
+A keresőmező melletti "Szűrők" gombbal nyitható meg:
+- Szűrés egyetlen BNO főcsoportra.
+- Keresési mód kiválasztása: alapértelmezetten a legokosabb,
+  összesített mód ("Hybrid Ensemble") aktív — a mindennapi
+  munkához ezt érdemes meghagyni. (Összesen 12 beépített
+  keresési módszer érhető el.)
+- Fejlesztői mód kapcsoló: bekapcsolva megmutatja a találatok
+  belső pontszámát és a keresési időt (ezredmásodpercben).
+  Hétköznapi használathoz nyugodtan maradjon kikapcsolva.
+
+------------------------------------------------------------
+8. BEÁLLÍTÁSOK AUTOMATIKUS MEGŐRZÉSE
+------------------------------------------------------------
+A program bezáráskor és minden változtatáskor magától megjegyzi:
+- a kedvenc (kitűzött) kódjaidat,
+- a legutóbbi másolásaidat és kereséseidet,
+- a választott színtémát és a világos/sötét módot,
+- az ablakméretet (Mini / Normál) és a felülre rögzítést,
+- a fejlesztői mód állapotát.

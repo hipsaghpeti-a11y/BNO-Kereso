@@ -1,0 +1,79 @@
+﻿============================================================
+   BNO-10 KERESŐ  —  Rövid leírás és használati útmutató
+============================================================
+
+Kedves Használó!
+
+Ez a kis program kifejezetten azért készült, hogy a mindennapi
+rendelői és adminisztrációs munkát gyorsabbá, nyugodtabbá és
+egyszerűbbé tegye — anélkül, hogy minden egyes betegség kódjáért
+külön internetet vagy mesterséges intelligenciát (AI-t) kelljen
+megkérdezni.
+
+Minden hivatalos magyar BNO-10 kód (összesen 11 680 tétel) benne
+van magában a programban. Nem kér regisztrációt, nem használ
+internetet, nem lassítja a gépet, és egy pillanat alatt válaszol.
+
+------------------------------------------------------------
+1. INDÍTÁS (1 MÁSODPERC)
+------------------------------------------------------------
+- Nem kell telepíteni semmit!
+- Csak kattints duplán a "BNO-10_Kereso.exe" fájlra.
+- Bárhová átmásolhatod (Asztalra, pendrive-ra, másik mappába),
+  önmagában is teljes értékűen működik.
+- Első megnyitáskor egy pillanat alatt előkészíti a kódlistát,
+  utána minden keresés azonnal megjelenik.
+
+------------------------------------------------------------
+2. HOGYAN HASZNÁLD? — LÉPÉSRŐL LÉPÉSRE
+------------------------------------------------------------
+1. Kezdj el gépelni a felső keresőmezőbe!
+   Írhatsz:
+   - BNO kódot vagy annak egy részét (pl. I10, J06.9, K35),
+   - betegségnevet (pl. magasvérnyomás, tüdőgyulladás),
+   - hétköznapi elnevezést vagy tünetet (pl. ajakherpesz),
+   - latin vagy magyarosított nevet (pl. appendicitis, apendicitisz),
+   - akár ékezet nélkül vagy kisebb elgépeléssel is!
+
+2. A találatok gépelés közben azonnal megjelennek.
+   Ha elgépeltél valamit, a program sárga sávban finoman jelzi,
+   mire javított ki automatikusan.
+
+3. Kattints a "Másolás" (vagy "Kód másolása") gombra!
+   A gomb zöldre vált ("Másolva"), a kód pedig máris a vágólapon
+   van. A rendelői programban csak nyomd meg a Ctrl+V-t!
+   Széles ablakban a jobb oldali részletező sávban a "Kód + Név"
+   gombbal egyszerre a kódot és a hivatalos nevet is másolhatod.
+
+4. A leggyakrabban használt kódokat tűzd ki csillaggal!
+   A találat melletti kis csillagra kattintva a diagnózis bekerül
+   a kezdőlap "Gyorselérés" fülére — legközelebb egyetlen
+   kattintással elérhető lesz.
+
+5. Tedd kényelmesen a rendelői program mellé!
+   - A "Mini mód" gombbal (Ctrl+M) keskeny, álló kis ablakká
+     alakítható, amely alig foglal helyet a képernyőn.
+     Mini módban elég magára a kártyára kattintani a másoláshoz!
+   - A "Rögzítés" gombbal (Ctrl+T) az ablak mindig a többi
+     program fölött marad, így nem tűnik el kattintás után sem.
+
+------------------------------------------------------------
+3. HASZNOS BILLENTYŰPARANCSOK
+------------------------------------------------------------
+  Ctrl + F      Ugrás a keresőmezőre
+  Fel / Le nyíl Lépegetés a találatok között
+  Enter         A kijelölt BNO kód azonnali másolása
+  Esc           Keresés (és szűrő) törlése
+  Ctrl + T      Ablak rögzítése felülre / feloldása
+  Ctrl + M      Váltás Mini és Normál ablakméret között
+
+------------------------------------------------------------
+4. BIZTONSÁG ÉS ADATVÉDELEM
+------------------------------------------------------------
+- A program 100%-ban internet nélkül (offline) működik.
+- Semmilyen betegadatot nem kér be, nem tárol és nem küld el
+  sehová.
+- A kereséseidet és kedvenceidet kizárólag a saját gépeden
+  jegyzi meg, hogy gyorsabban tudj dolgozni.
+
+Jó munkát és sok megspórolt percet kívánunk!
