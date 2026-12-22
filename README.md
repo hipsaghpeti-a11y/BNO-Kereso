@@ -15,6 +15,18 @@ Töltsd le a legfrissebb kiadást a **[Releases](https://github.com/hipsaghpeti-
 
 ---
 
+## 📸 Képernyőképek
+
+| Előtérben kitűzve leletírás közben *(EyeCare)* | Keresés és részletező oldalsáv *(Lotus sötét)* |
+| :---: | :---: |
+| ![Előtérben kitűzve leletírás közben](assets/screenshots/lelet-iras-eyecare.png) | ![Keresés és részletező oldalsáv](assets/screenshots/talalatok-reszletezo-lotus-dark.png) |
+
+| Mini mód és automatikus elírásjavítás *(Med világos)* | BNO főcsoportok *(Med sötét)* |
+| :---: | :---: |
+| ![Mini mód és automatikus elírásjavítás](assets/screenshots/mini-elirasjavitas-med-light.png) | ![BNO főcsoportok](assets/screenshots/bno-focsoportok-med-dark.png) |
+
+---
+
 ## ⚡ Miért könnyíti meg a mindennapi rendelést?
 
 ### 🔎 Akkor is megtalálja, ha sietségben gépelsz
