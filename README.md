@@ -81,7 +81,7 @@ A keresőmotor alapértelmezetten **Hybrid Ensemble** módban fut: több, egymá
 | **Fonetikai normalizálás** | Összeköti a latin és magyaros írásmódot (`ph`↔`f`, `c`↔`k`, `ae`↔`e`, stb.). |
 | **Szövegnormalizálás** | Ékezet- és írásjel-független összehasonlítás, valamint BNO-rövidítések feloldása. |
 
-### Mappastruktúra és fordítás
+### Mappastruktúra
 
 ```text
 ├── windows/     # Windows asztali alkalmazás (Rust, eframe)
@@ -90,14 +90,6 @@ A keresőmotor alapértelmezetten **Hybrid Ensemble** módban fut: több, egymá
 │   └── raw/     # Eredeti forrásfájlok (ZIP, XLSX, DBF)
 ├── releases/    # Elkészült futtatható fájlok (.exe, .apk)
 ├── docs/        # Magyar leírások és használati útmutatók
-├── assets/      # Logó és grafikai elemek
+├── assets/      # Logó és képernyőképek
 └── tools/       # Webes előnézeti segédeszköz (web_preview.py)
-```
-
-```bash
-# Windows (Rust)
-cd windows && cargo build --release
-
-# Android (Gradle)
-cd android && ./gradlew assembleRelease
 ```
