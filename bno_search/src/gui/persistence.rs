@@ -1,3 +1,4 @@
+use crate::gui::theme::ThemePreset;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
@@ -20,6 +21,7 @@ pub struct UiState {
     pub favorites: Vec<String>,
     pub recent_copied: Vec<(String, String)>,
     pub recent_searches: Vec<String>,
+    pub theme_preset: ThemePreset,
     pub dark_mode: bool,
     pub window_mode: WindowMode,
     pub always_on_top: bool,
@@ -37,6 +39,7 @@ impl Default for UiState {
             ],
             recent_copied: Vec::new(),
             recent_searches: Vec::new(),
+            theme_preset: ThemePreset::Med,
             dark_mode: false,
             window_mode: WindowMode::Normal,
             always_on_top: false,

@@ -1,7 +1,7 @@
 use crate::dataset::load_records;
 use crate::engine::SearchEngine;
 use crate::gui::persistence::{UiState, WindowMode};
-use crate::gui::theme::{apply_theme, ThemePalette};
+use crate::gui::theme::{apply_theme, ThemePalette, ThemePreset};
 use crate::gui::views::{
     render_home_view, render_results_view, render_search_bar, render_status_bar,
     render_top_toolbar, Breakpoint, FrameActions, HomeTab,
@@ -152,7 +152,7 @@ impl BnoGuiApp {
             let _ = tx.send(res);
         });
 
-        let palette = ThemePalette::for_mode(ui_state.dark_mode);
+        let palette = ThemePalette::for_preset(ui_state.theme_preset, ui_state.dark_mode);
         let logo_image = egui::ColorImage::from_rgba_unmultiplied(
             [APP_ICON_DIM as usize, APP_ICON_DIM as usize],
             APP_ICON_RGBA,
@@ -330,9 +330,19 @@ impl BnoGuiApp {
 
     fn toggle_theme(&mut self, ctx: &egui::Context) {
         self.ui_state.dark_mode = !self.ui_state.dark_mode;
-        self.palette = ThemePalette::for_mode(self.ui_state.dark_mode);
+        self.palette = ThemePalette::for_preset(self.ui_state.theme_preset, self.ui_state.dark_mode);
         apply_theme(ctx, &self.palette);
         self.apply_native_titlebar_theme(ctx);
+        self.ui_state.save();
+    }
+
+    fn set_theme_preset(&mut self, ctx: &egui::Context, preset: ThemePreset) {
+        if self.ui_state.theme_preset == preset {
+            return;
+        }
+        self.ui_state.theme_preset = preset;
+        self.palette = ThemePalette::for_preset(preset, self.ui_state.dark_mode);
+        apply_theme(ctx, &self.palette);
         self.ui_state.save();
     }
 
@@ -605,6 +615,9 @@ impl eframe::App for BnoGuiApp {
         if actions.toggle_theme {
             self.toggle_theme(ctx);
         }
+        if let Some(preset) = actions.set_theme_preset {
+            self.set_theme_preset(ctx, preset);
+        }
     }
 }
 
@@ -635,7 +648,7 @@ pub fn run_gui(explicit_data: Option<PathBuf>) -> Result<(), String> {
         "BNO-10 Kereső",
         options,
         Box::new(move |cc| {
-            let pal = ThemePalette::for_mode(ui_state.dark_mode);
+            let pal = ThemePalette::for_preset(ui_state.theme_preset, ui_state.dark_mode);
             apply_theme(&cc.egui_ctx, &pal);
             Ok(Box::new(BnoGuiApp::new(
                 &cc.egui_ctx,

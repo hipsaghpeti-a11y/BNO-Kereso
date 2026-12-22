@@ -1,7 +1,7 @@
 use crate::engine::SearchEngine;
 use crate::gui::icons::{draw_icon, icon_only_button, pill_button, Icon, PillButtonStyle};
 use crate::gui::persistence::{UiState, WindowMode};
-use crate::gui::theme::ThemePalette;
+use crate::gui::theme::{ThemePalette, ThemePreset};
 use crate::models::{AlgorithmKind, SearchHit, SearchResponse};
 use crate::text::normalize::{normalize_text, tokenize};
 use eframe::egui::{self, Color32, CursorIcon, Margin, RichText, Rounding, Stroke, Vec2};
@@ -45,6 +45,7 @@ pub struct FrameActions {
     pub toggle_pin: bool,
     pub toggle_window_mode: bool,
     pub toggle_theme: bool,
+    pub set_theme_preset: Option<ThemePreset>,
     pub dev_mode_changed: bool,
     pub select_hit_index: Option<usize>,
 }
@@ -281,14 +282,17 @@ pub fn render_top_toolbar(
             let theme_style = toggle_style(pal, false, 28.0).with_min_width(32.0);
             if pill_button(ui, Some(theme_icon), "", theme_style)
                 .on_hover_text(if ui_state.dark_mode {
-                    "Váltás világos témára"
+                    "Váltás világos módra"
                 } else {
-                    "Váltás sötét témára"
+                    "Váltás sötét módra"
                 })
                 .clicked()
             {
                 actions.toggle_theme = true;
             }
+
+            // Téma-előbeállítás választó (Med / Lotus / EyeCare / Rubin)
+            render_theme_preset_picker(ui, is_mini, ui_state, pal, actions);
 
             // Mini / Normál ablak váltó
             let is_mini_mode = ui_state.window_mode == WindowMode::MiniPortrait;
@@ -342,6 +346,243 @@ pub fn render_top_toolbar(
             }
         });
     });
+}
+
+fn render_theme_preset_picker(
+    ui: &mut egui::Ui,
+    is_mini: bool,
+    ui_state: &UiState,
+    pal: &ThemePalette,
+    actions: &mut FrameActions,
+) {
+    let popup_id = ui.make_persistent_id("theme_preset_popup_open");
+    let mut is_open = ui.memory(|m| m.data.get_temp::<bool>(popup_id).unwrap_or(false));
+
+    let active_preset = ui_state.theme_preset;
+    let active_swatch = active_preset.swatch_color(ui_state.dark_mode);
+    let label = if is_mini {
+        ""
+    } else {
+        active_preset.display_name()
+    };
+
+    let height = 28.0_f32;
+    let font_id = egui::FontId::proportional(12.2);
+    let galley = if !label.is_empty() {
+        Some(
+            egui::WidgetText::RichText(RichText::new(label).strong().size(12.2))
+                .into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, font_id),
+        )
+    } else {
+        None
+    };
+
+    let dot_d = 10.0_f32;
+    let text_w = galley.as_ref().map(|g| g.size().x).unwrap_or(0.0);
+    let gap = if galley.is_some() { 6.0 } else { 0.0 };
+    let pad_x = if is_mini { 8.0 } else { 10.0 };
+    let btn_w = (dot_d + gap + text_w + pad_x * 2.0).max(if is_mini { 32.0 } else { 0.0 });
+
+    let (btn_rect, btn_resp) =
+        ui.allocate_exact_size(Vec2::new(btn_w, height), egui::Sense::click());
+    let btn_resp = btn_resp
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text("Színtéma választása (Med, Lotus, EyeCare, Rubin)");
+
+    if ui.is_rect_visible(btn_rect) {
+        let hovered = btn_resp.hovered() || is_open;
+        let bg = if hovered {
+            pal.btn_sec_hover
+        } else {
+            pal.btn_sec_bg
+        };
+        let border = if is_open || btn_resp.hovered() {
+            pal.border_focus
+        } else {
+            pal.border
+        };
+        let fg = if hovered {
+            pal.text_primary
+        } else {
+            pal.text_secondary
+        };
+
+        ui.painter()
+            .rect(btn_rect, Rounding::same(8.0), bg, Stroke::new(1.2_f32, border));
+
+        let content_w = dot_d + gap + text_w;
+        let mut x = btn_rect.center().x - content_w * 0.5;
+        let dot_center = egui::pos2(x + dot_d * 0.5, btn_rect.center().y);
+        ui.painter()
+            .circle_filled(dot_center, dot_d * 0.5, active_swatch);
+        ui.painter().circle_stroke(
+            dot_center,
+            dot_d * 0.5,
+            Stroke::new(1.0_f32, Color32::from_white_alpha(80)),
+        );
+        x += dot_d + gap;
+
+        if let Some(g) = galley {
+            let text_pos = egui::pos2(x, btn_rect.center().y - g.size().y * 0.5);
+            ui.painter()
+                .galley_with_override_text_color(text_pos, g, fg);
+        }
+    }
+
+    if btn_resp.clicked() {
+        is_open = !is_open;
+    }
+
+    if is_open {
+        let anchor = egui::pos2(btn_rect.right(), btn_rect.bottom() + 5.0);
+        let mut close_menu = false;
+        let area_resp = egui::Area::new(ui.make_persistent_id("theme_preset_popup_area"))
+            .order(egui::Order::Foreground)
+            .pivot(egui::Align2::RIGHT_TOP)
+            .fixed_pos(anchor)
+            .show(ui.ctx(), |ui| {
+                egui::Frame::none()
+                    .fill(pal.bg_surface)
+                    .rounding(Rounding::same(10.0))
+                    .stroke(Stroke::new(1.2_f32, pal.border))
+                    .shadow(egui::epaint::Shadow {
+                        offset: egui::vec2(0.0, 6.0),
+                        blur: 16.0,
+                        spread: 0.0,
+                        color: Color32::from_black_alpha(if pal.is_dark { 110 } else { 32 }),
+                    })
+                    .inner_margin(Margin::same(6.0))
+                    .show(ui, |ui| {
+                        ui.set_width(222.0);
+                        ui.label(
+                            RichText::new(if ui_state.dark_mode {
+                                "SZÍNTÉMA (SÖTÉT MÓD)"
+                            } else {
+                                "SZÍNTÉMA (VILÁGOS MÓD)"
+                            })
+                            .small()
+                            .strong()
+                            .color(pal.text_muted),
+                        );
+                        ui.add_space(4.0);
+
+                        for &preset in ThemePreset::ALL {
+                            let is_sel = preset == active_preset;
+                            let preview_pal =
+                                ThemePalette::for_preset(preset, ui_state.dark_mode);
+                            let row_h = 38.0_f32;
+                            let (row_rect, row_resp) = ui.allocate_exact_size(
+                                Vec2::new(ui.available_width(), row_h),
+                                egui::Sense::click(),
+                            );
+                            let row_resp = row_resp.on_hover_cursor(CursorIcon::PointingHand);
+
+                            if ui.is_rect_visible(row_rect) {
+                                let bg = if is_sel {
+                                    pal.badge_bg
+                                } else if row_resp.hovered() {
+                                    pal.card_hover
+                                } else {
+                                    Color32::TRANSPARENT
+                                };
+                                let border = if is_sel {
+                                    Stroke::new(1.0_f32, pal.badge_border)
+                                } else {
+                                    Stroke::NONE
+                                };
+                                ui.painter()
+                                    .rect(row_rect, Rounding::same(8.0), bg, border);
+
+                                // Két apró előnézeti színkör (főszín + sikerszín)
+                                let cy = row_rect.center().y;
+                                let p1 = egui::pos2(row_rect.left() + 14.0, cy);
+                                ui.painter()
+                                    .circle_filled(p1, 6.0, preview_pal.action_primary);
+                                let p2 = egui::pos2(row_rect.left() + 24.0, cy + 3.0);
+                                ui.painter().circle_filled(p2, 4.0, preview_pal.success);
+                                ui.painter().circle_stroke(
+                                    p2,
+                                    4.0,
+                                    Stroke::new(1.0_f32, pal.bg_surface),
+                                );
+
+                                // Cím + rövid leírás
+                                let title_galley = egui::WidgetText::RichText(
+                                    RichText::new(preset.display_name()).strong().size(12.8),
+                                )
+                                .into_galley(
+                                    ui,
+                                    Some(egui::TextWrapMode::Extend),
+                                    f32::INFINITY,
+                                    egui::FontId::proportional(12.8),
+                                );
+                                let desc_galley = egui::WidgetText::RichText(
+                                    RichText::new(preset.description()).size(11.0),
+                                )
+                                .into_galley(
+                                    ui,
+                                    Some(egui::TextWrapMode::Extend),
+                                    f32::INFINITY,
+                                    egui::FontId::proportional(11.0),
+                                );
+                                let tx = row_rect.left() + 36.0;
+                                ui.painter().galley_with_override_text_color(
+                                    egui::pos2(tx, row_rect.top() + 4.5),
+                                    title_galley,
+                                    if is_sel {
+                                        pal.badge_text
+                                    } else {
+                                        pal.text_primary
+                                    },
+                                );
+                                ui.painter().galley_with_override_text_color(
+                                    egui::pos2(tx, row_rect.top() + 20.5),
+                                    desc_galley,
+                                    pal.text_muted,
+                                );
+
+                                // Aktív pipa ikon
+                                if is_sel {
+                                    let check_rect = egui::Rect::from_center_size(
+                                        egui::pos2(row_rect.right() - 15.0, cy),
+                                        Vec2::splat(13.0),
+                                    );
+                                    crate::gui::icons::paint_icon(
+                                        ui.painter(),
+                                        check_rect,
+                                        Icon::Check,
+                                        pal.badge_text,
+                                    );
+                                }
+                            }
+
+                            if row_resp.clicked() {
+                                actions.set_theme_preset = Some(preset);
+                                close_menu = true;
+                            }
+                            ui.add_space(2.0);
+                        }
+                    });
+            });
+
+        // Bezárás Escape-re vagy külső kattintásra
+        let esc_pressed = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        let clicked_outside = ui.input(|i| {
+            if !i.pointer.any_click() {
+                return false;
+            }
+            if let Some(pos) = i.pointer.interact_pos() {
+                !area_resp.response.rect.contains(pos) && !btn_rect.contains(pos)
+            } else {
+                false
+            }
+        });
+        if close_menu || esc_pressed || clicked_outside {
+            is_open = false;
+        }
+    }
+
+    ui.memory_mut(|m| m.data.insert_temp(popup_id, is_open));
 }
 
 #[allow(clippy::too_many_arguments)]
